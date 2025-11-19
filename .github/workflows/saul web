@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peña Burgos CF - Medina de Pomar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --black:#000;
+      --white:#fff;
+      --b-n:#0b0b0b;
+      --accent:#d9d9d9;
+      --muted:#666;
+      --container:1100px;
+    }
+
+    *{box-sizing:border-box}
+    body {
+      font-family: 'Open Sans', Arial, sans-serif;
+      background: linear-gradient(180deg,#fafafa 0%,#f3f3f3 100%);
+      margin: 0;
+      color: #111;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .site-header{
+      background: linear-gradient(90deg,var(--b-n) 0%, #111 100%);
+      color: var(--white);
+      padding: 18px 0;
+      border-bottom:4px solid var(--white);
+    }
+
+    .container{max-width:var(--container);margin:0 auto;padding:0 16px}
+
+    .brand{display:flex;align-items:center;gap:16px}
+    .brand img{width:84px;height:auto}
+    .brand h1{font-family:'Montserrat',sans-serif;font-weight:900;margin:0;font-size:1.4rem}
+    .brand p.lema{margin:0;color:var(--accent);font-weight:600}
+
+    nav.primary{background:var(--white);box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+    .nav-links{display:flex;gap:18px}
+    .nav-links a{color:var(--b-n);text-decoration:none;font-weight:700;padding:8px 12px;border-radius:6px}
+    .nav-links a:hover{background:#f4f4f4}
+
+    .hero{
+      background:linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.3)), url('stadium.jpg') center/cover no-repeat;
+      color:white;padding:48px 0;border-radius:8px;margin-top:18px
+    }
+    .hero h2{margin:0;font-family:'Montserrat',sans-serif;font-weight:900;font-size:2rem}
+    .hero p{max-width:700px;color:rgba(255,255,255,0.9)}
+
+    main{max-width:var(--container);margin:20px auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+
+    .card{background:var(--white);padding:16px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    .card h3{margin-top:0}
+
+    .news-list li{margin-bottom:10px}
+
+    aside .widget{margin-bottom:16px}
+
+    /* Calendario */
+    .calendar{overflow:auto}
+    .calendar table{width:100%;border-collapse:collapse}
+    .calendar th, .calendar td{padding:10px;border-bottom:1px solid #eee;text-align:left}
+    .calendar th{background:#fafafa;font-weight:700}
+    .calendar-controls{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+    .filter-btn{padding:6px 10px;border-radius:6px;border:1px solid #ddd;background:#fff;cursor:pointer}
+    .filter-btn.active{background:#000;color:#fff;border-color:#000}
+    .badge{display:inline-block;padding:4px 8px;border-radius:999px;background:#eee;font-weight:700;font-size:0.85rem}
+    .badge.local{background:#000;color:#fff}
+    .badge.visitante{background:#f4f4f4;color:#111;border:1px solid #ddd}
+
+    /* Galería */
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+    .gallery-thumb{border-radius:6px;overflow:hidden;cursor:pointer}
+    .gallery-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* Modal */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);display:none;align-items:center;justify-content:center;z-index:1000}
+    .modal-overlay.open{display:flex}
+    .modal-content{max-width:90%;max-height:85%;position:relative}
+    .modal-content img{width:100%;height:auto;border-radius:6px;display:block}
+    .modal-caption{color:#fff;margin-top:8px;text-align:center}
+    .modal-close{position:absolute;top:-12px;right:-12px;background:#fff;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+    .modal-nav{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:28px;padding:8px;cursor:pointer}
+    .modal-prev{left:-50px}
+    .modal-next{right:-50px}
+
+    footer.site-footer{background:var(--b-n);color:var(--white);padding:24px 0;margin-top:28px}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr}
+      .brand h1{font-size:1rem}
+      .hero{padding:28px 0}
+    }
+
+    /* Small helper styles */
+    .muted{color:var(--muted)}
+    .btn{display:inline-block;background:#000;color:#fff;padding:8px 12px;border-radius:6px;text-decoration:none;font-weight:700}
+    a.social{display:inline-block;margin-right:8px}
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="brand">
+        <img src="252c4724-65b3-41bc-a5c1-7046c22707ea.png" alt="Escudo del Burgos CF">
+        <div>
+          <h1>Peña Burgos CF</h1>
+          <p class="lema">Medina de Pomar — <span class="muted">Fundada 2006</span></p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="primary">
+    <div class="container nav-inner">
+      <div class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#noticias">Noticias</a>
+        <a href="#calendario">Partidos</a>
+        <a href="#galeria">Galería</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div>
+        <a class="btn" href="mailto:penaburgosmedina@gmail.com">Únete</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section class="hero card" aria-labelledby="hero-title">
+      <h2 id="hero-title">Bienvenidos a la Peña Burgos CF - Medina de Pomar</h2>
+      <p>Apoyando al Burgos CF con pasión y lealtad. Únete a nuestras salidas, quedadas y eventos para vivir el fútbol con la mejor energía.</p>
+    </section>
+
+    <main>
+      <div class="grid">
+        <div>
+          <section id="noticias" class="card">
+            <h3>Últimas Noticias</h3>
+            <ul class="news-list">
+              <li><strong>Salida a Burgos:</strong> Próximo partido, quedada a las 16:00 frente al ayuntamiento.</li>
+              <li><strong>Evento social:</strong> Cena de la peña el 12 de diciembre en Restaurante El Rincón.</li>
+              <li><strong>Peña solidaria:</strong> Recogida de alimentos para el banco local.</li>
+            </ul>
+            <a href="#" class="muted">Ver todas las noticias →</a>
+          </section>
+
+          <section id="historia" class="card" style="margin-top:16px">
+            <h3>Nuestra Historia</h3>
+            <p>Fundada en <strong>2006</strong>, la peña nació del amor por el Burgos CF y del orgullo de la localidad de Medina de Pomar. Acompañamos al equipo en las buenas y en las malas, fomentando la amistad y la pasión por nuestros colores blanquinegros.</p>
+          </section>
+
+          <section id="actividades" class="card" style="margin-top:16px">
+            <h3>Actividades</h3>
+            <ul>
+              <li>Viajes para animar al Burgos CF</li>
+              <li>Quedadas para ver los partidos</li>
+              <li>Eventos sociales en Medina de Pomar</li>
+            </ul>
+          </section>
+
+          <section id="calendario" class="card" style="margin-top:16px">
+            <h3>Calendario / Próximos Partidos</h3>
+            <div class="calendar">
+              <div class="calendar-controls">
+                <span class="muted">Filtrar:</span>
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="local">Local</button>
+                <button class="filter-btn" data-filter="visitante">Visitante</button>
+              </div>
+              <table id="calendarTable">
+                <thead>
+                  <tr><th>Fecha</th><th>Rival</th><th>Tipo</th><th>Hora</th><th>Lugar</th><th>Info</th></tr>
+                </thead>
+                <tbody>
+                  <!-- contenido cargado dinámicamente desde calendar.json -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="galeria" class="card" style="margin-top:16px">
+            <h3>Galería</h3>
+            <p class="muted">Haz clic en una imagen para verla ampliada.</p>
+            <div class="gallery-grid" id="gallery">
+              <figure class="gallery-thumb" data-index="0">
+                <img src="stadium1.jpg" alt="Aficionados en el estadio" loading="lazy">
+              </figure>
+              <figure class="gallery-thumb" data-index="1">
+                <img src="stadium2.jpg" alt="Entrada al estadio" loading="lazy">
+              </figure>
+              <figure class="gallery-thumb" data-index="2">
+                <img src="peña1.jpg" alt="Quedada de la peña" loading="lazy">
+              </figure>
+              <figure class="gallery-thumb" data-index="3">
+                <img src="peña2.jpg" alt="Hinchas animando" loading="lazy">
+              </figure>
+            </div>
+          </section>
+        </div>
+
+        <aside>
+          <div class="widget card">
+            <h4>Próximo Partido</h4>
+            <p><strong>Burgos CF vs Rival</strong><br>Dom, 23 Nov — 18:00<br><a href="#" class="btn">Ver entradas</a></p>
+          </div>
+
+          <div class="widget card">
+            <h4>Síguenos</h4>
+            <p>
+              <a class="social" href="#">Twitter</a>
+              <a class="social" href="#">Facebook</a>
+              <a class="social" href="#">Instagram</a>
+            </p>
+          </div>
+
+          <div class="widget card">
+            <h4>Contacto</h4>
+            <p>Email: <a href="mailto:penaburgosmedina@gmail.com">penaburgosmedina@gmail.com</a><br>Tel: 600 123 456</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+        <p style="margin:0">© 2006–2025 Peña Burgos CF - Medina de Pomar</p>
+        <p style="margin:0" class="muted">Sitio no oficial · En desarrollo</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal para galería -->
+  <div class="modal-overlay" id="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+      <div class="modal-nav modal-prev" id="modalPrev" aria-hidden="false">‹</div>
+      <img src="" alt="" id="modalImg">
+      <div class="modal-nav modal-next" id="modalNext">›</div>
+      <div class="modal-caption" id="modalCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const thumbs = Array.from(document.querySelectorAll('.gallery-thumb'));
+      const modal = document.getElementById('modal');
+      const modalImg = document.getElementById('modalImg');
+      const modalCaption = document.getElementById('modalCaption');
+      const closeBtn = document.getElementById('modalClose');
+      const nextBtn = document.getElementById('modalNext');
+      const prevBtn = document.getElementById('modalPrev');
+      let current = 0;
+
+      function openModal(index){
+        const fig = thumbs[index];
+        const img = fig.querySelector('img');
+        modalImg.src = img.src;
+        modalImg.alt = img.alt || '';
+        modalCaption.textContent = img.alt || '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden','false');
+        current = index;
+      }
+
+      function closeModal(){
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden','true');
+        modalImg.src = '';
+      }
+
+      function showNext(){ openModal((current + 1) % thumbs.length); }
+      function showPrev(){ openModal((current - 1 + thumbs.length) % thumbs.length); }
+
+      thumbs.forEach((t,i)=>{
+        t.addEventListener('click', ()=> openModal(i));
+        t.addEventListener('keydown', (e)=>{ if(e.key==='Enter') openModal(i); });
+        t.setAttribute('tabindex','0');
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+      nextBtn.addEventListener('click', showNext);
+      prevBtn.addEventListener('click', showPrev);
+
+      // cerrar al pulsar fuera del contenido
+      modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+
+      // teclado
+      document.addEventListener('keydown', (e)=>{
+        if(modal.classList.contains('open')){
+          if(e.key === 'Escape') closeModal();
+          if(e.key === 'ArrowRight') showNext();
+          if(e.key === 'ArrowLeft') showPrev();
+        }
+      });
+    })();
+    // Cargar calendario desde calendar.json y aplicar filtros
+    (function(){
+      const tableBody = document.querySelector('#calendarTable tbody');
+      const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+      let calendarEvents = [];
+      let activeFilter = 'all';
+
+      if(!tableBody) return;
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', ()=>{
+          filterButtons.forEach(b=>b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.getAttribute('data-filter');
+          renderCalendar();
+        });
+      });
+
+      fetch('calendar.json')
+        .then(r=>{ if(!r.ok) throw new Error('No se pudo cargar calendar.json'); return r.json(); })
+        .then(events=>{
+          calendarEvents = events.slice().sort((a,b)=> a.date.localeCompare(b.date));
+          renderCalendar();
+        })
+        .catch(err=>{
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td colspan="6">Error al cargar el calendario: ${escapeHtml(err.message)}</td>`;
+          tableBody.appendChild(tr);
+          console.error(err);
+        });
+
+      function renderCalendar(){
+        tableBody.innerHTML = '';
+        const filtered = calendarEvents.filter(ev => {
+          if(activeFilter === 'all') return true;
+          if(activeFilter === 'local') return (ev.type || '').toLowerCase() === 'local';
+          if(activeFilter === 'visitante') return (ev.type || '').toLowerCase() === 'visitante';
+          return true;
+        });
+
+        if(filtered.length === 0){
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td colspan="6">No hay eventos para la selección.</td>`;
+          tableBody.appendChild(tr);
+          return;
+        }
+
+        filtered.forEach(ev=>{
+          const tr = document.createElement('tr');
+          const typeClass = (ev.type || '').toLowerCase() === 'local' ? 'local' : 'visitante';
+          const typeBadge = `<span class="badge ${typeClass}">${escapeHtml(ev.type || '')}</span>`;
+          const linkHtml = ev.link ? `<a class="btn" href="${ev.link}">${escapeHtml(ev.info || 'Info')}</a>` : escapeHtml(ev.info || '');
+          tr.innerHTML = `<td>${ev.display || ev.date}</td><td>Burgos CF — ${escapeHtml(ev.opponent)}</td><td>${typeBadge}</td><td>${escapeHtml(ev.time || '')}</td><td>${escapeHtml(ev.location || '')}</td><td>${linkHtml}</td>`;
+          tableBody.appendChild(tr);
+        });
+      }
+
+      function escapeHtml(s){
+        return String(s||'').replace(/[&<>\"']/g, function(c){
+          return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;','\'':'&#39;'}[c];
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
